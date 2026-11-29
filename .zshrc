@@ -119,11 +119,6 @@ if (( $+commands[brew] )); then
     alias bu='brew upgrade'
 fi
 alias up='~/Developer/dotfiles/dotfiles-update.sh --force'
-# esaはグローバルCLIなので、プロジェクト側 .mise.toml の node バージョン固定に
-# 影響されないようフルパスで呼ぶ（mise管理の latest シンボリックリンクを使う）
-esa() {
-    "$HOME/.local/share/mise/installs/node/latest/bin/esa" "$@"
-}
 
 cd() {
     if [[ $# -eq 0 ]]; then

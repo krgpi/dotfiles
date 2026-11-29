@@ -4,3 +4,4 @@ _.file = "~/Developer/dotfiles/.env"
 
 [tools]
 node = "latest"
+"npm:@esaio/esa-cli" = { version = "latest", allow_low_downloads = true }
