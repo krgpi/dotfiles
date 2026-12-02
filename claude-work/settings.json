@@ -11,14 +11,6 @@
     "defaultMode": "auto"
   },
   "model": "opus[1m]",
-  "worktree": {
-    "baseRef": "fresh"
-  },
-  "statusLine": {
-    "type": "command",
-    "command": "bash $HOME/Developer/dotfiles/claude/statusline-command.sh",
-    "hideVimModeIndicator": true
-  },
   "hooks": {
     "SessionStart": [
       {
@@ -231,6 +223,14 @@
       }
     ]
   },
+  "worktree": {
+    "baseRef": "fresh"
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash $HOME/Developer/dotfiles/claude/statusline-command.sh",
+    "hideVimModeIndicator": true
+  },
   "enabledPlugins": {
     "code-review@claude-plugins-official": true,
     "code-simplifier@claude-plugins-official": true,
@@ -252,6 +252,13 @@
   },
   "language": "Japanese",
   "sandbox": {
+    "filesystem": {
+      "allowWrite": [
+        "~/Library/pnpm/package-manager-store",
+        "~/Library/pnpm/store",
+        "~/Library/Caches/pnpm"
+      ]
+    },
     "excludedCommands": [
       "docker compose ps *",
       "docker compose logs *",
@@ -261,17 +268,10 @@
       "gh *",
       "git *",
       "orca *"
-    ],
-    "filesystem": {
-      "allowWrite": [
-        "~/Library/pnpm/package-manager-store",
-        "~/Library/pnpm/store",
-        "~/Library/Caches/pnpm"
-      ]
-    }
+    ]
   },
   "awaySummaryEnabled": false,
+  "theme": "custom:orca",
   "editorMode": "vim",
-  "remoteControlAtStartup": true,
-  "theme": "custom:orca"
+  "remoteControlAtStartup": true
 }
