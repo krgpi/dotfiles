@@ -5,9 +5,7 @@
       "WebFetch(domain:registry.npmjs.org)"
     ],
     "ask": [
-      "Bash(git push:*)",
       "Bash(gh pr comment:*)",
-      "Bash(gh pr create:*)",
       "Bash(gh pr merge:*)"
     ],
     "defaultMode": "auto"
