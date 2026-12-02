@@ -288,7 +288,7 @@
     "karaage-dotfiles": {
       "source": {
         "source": "directory",
-        "path": "/Users/yuki/Developer/dotfiles/claude-marketplace"
+        "path": "~/Developer/dotfiles/claude-marketplace"
       }
     }
   },
