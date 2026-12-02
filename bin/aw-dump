@@ -1,0 +1,22 @@
+#!/bin/bash
+
+set -euo pipefail
+
+if [ $# -ne 1 ]; then
+    echo "usage: aw-dump <output-dir>" >&2
+    exit 1
+fi
+
+out="$1"
+host=$(hostname)
+start=$(date -v0H -v0M -v0S -u +%Y-%m-%dT%H:%M:%SZ)
+end=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+
+mkdir -p "$out"
+for pair in "win:aw-watcher-window" "afk:aw-watcher-afk" "web:aw-watcher-web-chrome"; do
+    name="${pair%%:*}"
+    bucket="${pair#*:}_$host"
+    curl -sf -o "$out/$name.json" "http://localhost:5600/api/0/buckets/$bucket/events?start=$start&end=$end"
+done
+
+echo "wrote $out/{win,afk,web}.json"
