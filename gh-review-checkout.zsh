@@ -34,7 +34,7 @@ for line in "${(@f)prs}"; do
         echo "skip (owner mismatch): $url"
         continue
     fi
-    if (builtin cd "$dir" && gh co "$url" < /dev/null); then
+    if (builtin cd "$dir" && gh co "$url" < /dev/null && { jq -n --arg cwd "$PWD" '{cwd: $cwd}' | bash "$HOME/Developer/dotfiles/claude-work/worktree-pr-name.sh" || echo "rename failed: $url"; }); then
         echo "$url" >> "$SEEN"
     else
         echo "failed: $url"
