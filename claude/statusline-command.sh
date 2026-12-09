@@ -77,12 +77,12 @@ fi
 rate=""
 if [ -n "$five_pct" ]; then
     five_rem=""
-    [ -n "$five_resets" ] && five_rem="(⟳$(fmt_remaining "$five_resets" "h"))"
+    [ -n "$five_resets" ] && five_rem="($(fmt_remaining "$five_resets" "h"))"
     rate="5h:残$(awk -v p="$five_pct" 'BEGIN{printf "%.0f", 100-p}')%${five_rem}"
 fi
 if [ -n "$seven_pct" ]; then
     seven_rem=""
-    [ -n "$seven_resets" ] && seven_rem="(⟳$(fmt_remaining "$seven_resets" "d"))"
+    [ -n "$seven_resets" ] && seven_rem="($(fmt_remaining "$seven_resets" "d"))"
     [ -n "$rate" ] && rate="${rate} "
     rate="${rate}7d:残$(awk -v p="$seven_pct" 'BEGIN{printf "%.0f", 100-p}')%${seven_rem}"
 fi
