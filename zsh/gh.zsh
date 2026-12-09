@@ -22,7 +22,9 @@ gh() {
         fi
         if (( $+commands[orca] )); then
             orca worktree set --worktree "path:$dir" --pr "$number" >/dev/null
-            orca terminal create --worktree "path:$dir" --focus >/dev/null
+            local -a focus
+            [[ -t 0 ]] && focus=(--focus)
+            orca terminal create --worktree "path:$dir" $focus >/dev/null
         fi
     fi
     builtin cd "$dir" && echo "→ $dir"
