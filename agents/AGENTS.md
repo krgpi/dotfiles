@@ -99,6 +99,7 @@ auto mode 中などに「Bash で済む作業は Bash でやれ、Read/Edit/Writ
 - Notion のページ・コメントなどを勝手に Create / Update しない
 - 変更が必要なときは必ず正誤表（現状 → 改訂案）の形で示し、ユーザーの確認を得てから実行する
 - Esa の記事を編集するときは `esa` CLI を使う
+- Notion などに出す前の下書き（Design Doc・資料など）は、scratchpad や /tmp ではなく `~/Developer/drafts` に置く。一時ディレクトリは消えるため
 
 - コードの修正によって PR のタイトルや Description の更新が必要になった場合は、許可を取らずに更新してよい。更新したことはユーザーへの報告に書く
 - GitHub にコメント・レビューを投稿するときは、本文末尾に空行を挟んで署名を付ける。Claude Codeなら `<img src="https://claude.ai/favicon.ico" width="12" height="12"/> Claude Code`、Codexなら `<img src="https://chatgpt.com/favicon.ico" width="12" height="12"/> Codex`
