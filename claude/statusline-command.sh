@@ -91,4 +91,7 @@ if [ -n "$rate" ]; then
     [ -n "$out" ] && out="${out}  ${rate_str}" || out="${rate_str}"
 fi
 
+host_str="\033[90m@$(hostname -s)\033[0m"
+[ -n "$out" ] && out="${out}  ${host_str}" || out="${host_str}"
+
 printf '%b\n' "${out}"
