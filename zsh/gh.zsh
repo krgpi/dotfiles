@@ -4,6 +4,10 @@ gh() {
         args=("${@:2}")
     elif [[ "$1 $2" == "pr checkout" ]]; then
         args=("${@:3}")
+    elif [[ "$1 $2" == "pr review" ]] && (( ${@[(I)-a|--approve]} )); then
+        command gh "$@" || return
+        _gh_close_review_worktree "${@:3}"
+        return
     else
         command gh "$@"
         return
@@ -28,4 +32,26 @@ gh() {
         fi
     fi
     builtin cd "$dir" && echo "→ $dir"
+}
+
+_gh_close_review_worktree() {
+    (( $+commands[orca] )) || return
+    local -a pr
+    while (( $# )); do
+        case "$1" in
+            -R|--repo|--repo=*) return ;;
+            -b|--body|-F|--body-file) shift ;;
+            -*) ;;
+            *) pr=("$1") ;;
+        esac
+        shift
+    done
+    local branch dir main
+    branch=$(command gh pr view "${pr[@]}" --json headRefName -q .headRefName) || return
+    dir=$(git worktree list --porcelain | awk -v b="branch refs/heads/$branch" '/^worktree /{w=substr($0,10)} $0==b{print w; exit}')
+    main=$(git rev-parse --path-format=absolute --git-common-dir) || return
+    main=${main:h}
+    [[ -n "$dir" && "$dir" != "$main" ]] || return
+    [[ "$PWD/" == "$dir/"* ]] && builtin cd "$main"
+    orca worktree rm --worktree "path:$dir" >/dev/null && echo "✕ $dir"
 }
