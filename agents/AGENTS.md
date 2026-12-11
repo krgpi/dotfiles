@@ -41,6 +41,11 @@ AGENTS.md・CLAUDE.md・CLAUDE.local.md・スキルなど、エージェント�
 - 新しいフォルダを作成せず、Obsidian vault内の既存の適切なフォルダ（1階層まで）を選択して配置すること
 - 使い方: `Skill` ツールで `skill: "karaage-tools:save-report"`, `args: "<トピック or タイトル>"` を呼び出す
 
+### research
+
+- 施策・技術・主張などの調査や評価を頼まれたときに使う。`anthropic-skills:deep-research` ではなくこちらを優先する
+- 使い方: `Skill` ツールで `skill: "research"`, `args: "<調査対象>"` を呼び出す
+
 ### review-pr
 
 - PRが未作成・未Pushでも、ローカルのmainとのdiffを対象にレビューを実行する
