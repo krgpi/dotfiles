@@ -54,7 +54,7 @@ _gh_close_review_worktree() {
     [[ -n "$dir" && "$dir" != "$main" ]] || return
     [[ $(orca worktree show --worktree "path:$dir" --json | jq -r '.result.worktree.linkedPR') == "$number" ]] || return
     if [[ "$PWD/" == "$dir/"* ]]; then
-        orca terminal create --worktree "path:$main" --focus --command "orca worktree rm --worktree ${(q)${:-path:$dir}} >/dev/null && echo '✕ $dir'" >/dev/null
+        orca terminal create --worktree "path:$main" --focus --command "orca worktree rm --worktree ${(q)${:-path:$dir}} >/dev/null && echo ${(q)${:-✕ $dir}}" >/dev/null
         return
     fi
     orca worktree rm --worktree "path:$dir" >/dev/null && echo "✕ $dir"
