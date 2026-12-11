@@ -54,9 +54,9 @@ diffが小さくても、`pr-review-toolkit` プラグインの専門エージ�
 - `karaage-tools:backend-reviewer`: API/サーバー処理の変更
 - `karaage-tools:frontend-reviewer`: UIの変更
 
-スキル（エージェント定義が無いので、`general-purpose` エージェントに `Skill` ツールで実行させる。スキルが存在しない環境では省く）:
+スキル（エージェント定義が無いので、`general-purpose` エージェントに `Skill` ツールで実行させる）:
 
-- `review-history`（常に起動）: 引数に PR の番号か URL を渡す。結果はチャット報告だけにさせ、GitHub には投稿させない
+- `karaage-tools:review-history`（常に起動）: 引数に PR の番号か URL を渡す。結果はチャット報告だけにさせ、GitHub には投稿させない
 
 省いたエージェントがあれば、Step 4 の冒頭にその名前と理由を1行ずつ書く。
 各エージェントへの指示に含めるもの:

@@ -44,7 +44,7 @@ AGENTS.md・CLAUDE.md・CLAUDE.local.md・スキルなど、エージェント�
 ### research
 
 - 施策・技術・主張などの調査や評価を頼まれたときに使う。`anthropic-skills:deep-research` ではなくこちらを優先する
-- 使い方: `Skill` ツールで `skill: "research"`, `args: "<調査対象>"` を呼び出す
+- 使い方: `Skill` ツールで `skill: "karaage-tools:research"`, `args: "<調査対象>"` を呼び出す
 
 ### review-pr
 
@@ -61,7 +61,7 @@ AGENTS.md・CLAUDE.md・CLAUDE.local.md・スキルなど、エージェント�
 
 - ファイル編集作業が一段落したら、ユーザーに聞かず自動でこのスキルを実行する
 - 「一段落」とは、依頼されたタスク一式の編集が完了した区切りを指す。1回のEdit/Write単位では実行しない
-- 使い方: `Skill` ツールで `skill: "commit-edited"` を呼び出す
+- 使い方: `Skill` ツールで `skill: "karaage-tools:commit-edited"` を呼び出す
 
 ## コード生成のルール
 
