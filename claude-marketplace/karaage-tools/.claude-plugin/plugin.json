@@ -1,6 +1,6 @@
 {
   "name": "karaage-tools",
-  "description": "個人用コマンド（ask-gemini, mk-pr, x-search, debug-ui, save-report, triage-review, review-pr）、スキル（commit-edited, explain, fix-gh-ci-error, research, review-history）、review-pr用のレビューエージェント、通知スクリプト",
+  "description": "個人用スキル（commit-edited, debug-ui, explain, fix-gh-ci-error, mk-pr, mock-ui, research, review-history, review-pr, save-report, triage-review, x-search）、review-pr用のレビューエージェント",
   "author": {
     "name": "karaage"
   }

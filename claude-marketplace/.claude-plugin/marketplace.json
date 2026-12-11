@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "karaage-dotfiles",
-  "description": "個人用 Claude Code ツール（コマンド・スクリプト）",
+  "description": "個人用 Claude Code ツール（スキル・エージェント）",
   "owner": {
     "name": "karaage"
   },
@@ -9,7 +9,7 @@
     {
       "name": "karaage-tools",
       "source": "./karaage-tools",
-      "description": "ask-gemini, mk-pr, x-search, debug-ui, save-report, triage-review コマンドと通知スクリプト"
+      "description": "個人用スキルと review-pr 用のレビューエージェント"
     }
   ]
 }
