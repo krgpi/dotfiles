@@ -40,10 +40,36 @@
                                 "type": "basic"
                             }
                         ]
+                    },
+                    {
+                        "description": "3.5 mm ヘッドセットの再生ボタンで音声入力を開始・停止する",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "from": { "consumer_key_code": "play_or_pause" },
+                                "to": [{ "key_code": "d", "modifiers": ["fn"], "repeat": false }],
+                                "conditions": [
+                                    {
+                                        "type": "device_if",
+                                        "identifiers": [
+                                            { "vendor_id": 0, "product_id": 0, "is_consumer": true, "transport": "Audio" }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
                     }
                 ]
             },
             "devices": [
+                {
+                    "identifiers": {
+                        "is_consumer": true,
+                        "product_id": 0,
+                        "vendor_id": 0
+                    },
+                    "ignore": false
+                },
                 {
                     "disable_built_in_keyboard_if_exists": true,
                     "identifiers": {
