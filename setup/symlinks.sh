@@ -35,6 +35,7 @@ create_symlink "$DOTFILES_DIR/agents/AGENTS.md" "$HOME/.claude-work/AGENTS.md"
 create_symlink "$DOTFILES_DIR/agents/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
 create_symlink "$DOTFILES_DIR/agents/CLAUDE.md" "$HOME/.claude-work/CLAUDE.md"
 create_symlink "$DOTFILES_DIR/mise_config.toml" "$HOME/.config/mise/config.toml"
+create_symlink "$DOTFILES_DIR/git/config" "$HOME/.config/git/config"
 create_symlink "$DOTFILES_DIR/hooks/pre-commit" "$DOTFILES_DIR/.git/hooks/pre-commit"
 create_symlink "$DOTFILES_DIR/hooks/commit-msg" "$DOTFILES_DIR/.git/hooks/commit-msg"
 
