@@ -18,6 +18,7 @@ run_step symlinks.sh
 run_step npm.sh
 run_step claude-plugins.sh
 run_step codex-plugins.sh
+run_step codex-config.sh
 run_step env.sh
 [[ "$OS" == "Darwin" ]] && run_step macos.sh
 
