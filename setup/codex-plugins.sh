@@ -15,7 +15,7 @@ else
     codex plugin marketplace add "$DOTFILES_DIR/claude-marketplace"
 fi
 
-if codex plugin list | grep -q "karaage-tools@karaage-dotfiles .*installed"; then
+if codex plugin list | grep -q "karaage-tools@karaage-dotfiles  *installed"; then
     echo "Codex plugin karaage-tools is already installed"
 else
     echo "Installing Codex plugin karaage-tools"
