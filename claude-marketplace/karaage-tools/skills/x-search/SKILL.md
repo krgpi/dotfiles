@@ -1,4 +1,5 @@
 ---
+name: x-search
 description: "X(Twitter)で特定トピックをリサーチする。"
 argument-hint: "<検索トピック>"
 ---

@@ -18,6 +18,7 @@ git clone https://github.com/<your-username>/dotfiles.git ~/Developer/dotfiles
 | `setup/symlinks.sh`        | 設定ファイルのシンボリックリンク作成                                 |
 | `setup/npm.sh`             | `mise install` と `Npmfile` の npm グローバルインストール            |
 | `setup/claude-plugins.sh`  | Claude Code に `claude-marketplace` を追加                          |
+| `setup/codex-plugins.sh`   | Codex に `claude-marketplace` を追加し、karaage-tools をインストール |
 | `setup/env.sh`             | `.env` が無ければ空のテンプレートを作成                              |
 | `setup/macos.sh`           | macOS の `defaults` を一括適用（macOS のみ）                         |
 

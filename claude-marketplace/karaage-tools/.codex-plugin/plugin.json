@@ -1,0 +1,15 @@
+{
+  "name": "karaage-tools",
+  "version": "1.0.0",
+  "description": "個人用スキル（commit-edited, debug-ui, explain, fix-gh-ci-error, mk-pr, mock-ui, research, review-history, review-pr, save-report, triage-review, x-search）",
+  "author": {
+    "name": "karaage"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "karaage-tools",
+    "shortDescription": "個人用スキル",
+    "developerName": "karaage",
+    "category": "Developer Tools"
+  }
+}

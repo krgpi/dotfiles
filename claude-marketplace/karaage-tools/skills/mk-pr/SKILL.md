@@ -1,4 +1,5 @@
 ---
+name: mk-pr
 description: "PRを作成する。"
 argument-hint: "<ベースブランチ名（デフォルト: main）>"
 ---

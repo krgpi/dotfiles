@@ -1,4 +1,5 @@
 ---
+name: review-pr
 description: "PRを専門エージェント並列でレビューし、確信度タグ付きの指摘をまとめ、GitHubにインラインコメント投稿する。"
 argument-hint: "[PR番号 or URL]"
 ---

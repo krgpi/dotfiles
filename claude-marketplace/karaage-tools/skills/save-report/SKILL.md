@@ -1,4 +1,5 @@
 ---
+name: save-report
 description: "調査結果や回答をObsidianにレポート保存する。"
 argument-hint: "<レポートのトピック or タイトル>"
 ---

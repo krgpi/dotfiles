@@ -1,4 +1,5 @@
 ---
+name: mock-ui
 description: "アプリのUIコードからモックアップ画像（PNG）を生成する。"
 argument-hint: "<生成したい画面の説明。例: 'QuickCaptureに文字入力中の状態' 'タスク一覧+GTD'>"
 ---

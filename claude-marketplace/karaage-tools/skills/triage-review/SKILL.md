@@ -1,4 +1,5 @@
 ---
+name: triage-review
 description: "PRレビューコメントの各指摘に対応可否を判断し、対応分の実装・コミット・コメント更新まで行う。"
 argument-hint: "<PRレビューコメントのURL or PR番号>"
 ---

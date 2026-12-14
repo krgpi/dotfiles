@@ -1,4 +1,5 @@
 ---
+name: debug-ui
 description: "UIのスタイリング問題をブラウザ上で診断する。"
 argument-hint: "<問題の説明 or URL or CSSセレクタ>"
 ---
