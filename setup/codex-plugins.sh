@@ -21,3 +21,12 @@ else
     echo "Installing Codex plugin karaage-tools"
     codex plugin add karaage-tools@karaage-dotfiles
 fi
+
+if codex mcp get karaage-statusline &>/dev/null; then
+    echo "Codex statusline provider is already added"
+else
+    echo "Adding Codex statusline provider"
+    codex mcp add karaage-statusline -- python3 -u "$DOTFILES_DIR/codex/statusline.py"
+fi
+
+codex features enable tui_extensions_statusline
