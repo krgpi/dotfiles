@@ -129,6 +129,11 @@ defaults write com.apple.controlcenter "NSStatusItem Visible Shortcuts" -bool fa
 defaults write com.apple.controlcenter "NSStatusItem Visible FaceTime" -bool false
 defaults write com.apple.controlcenter "NSStatusItem Visible BentoBox" -bool true
 
+youtube_music_app="$HOME/Applications/Chrome Apps.localized/YouTube Music.app"
+if [[ -d "$youtube_music_app" ]]; then
+    defaults write digital.twisted.noTunes replacement -string "$youtube_music_app"
+fi
+
 for app in Dock Finder SystemUIServer ControlCenter; do
     killall "$app" >/dev/null 2>&1 || true
 done
