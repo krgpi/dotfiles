@@ -8,6 +8,11 @@ gh() {
         command gh "$@" || return
         _gh_close_review_worktree "${@:3}"
         return
+    elif [[ "$1" == "api" ]] && (( ${@[(I)(-[fF]|--(raw-|)field=|)event=APPROVE]} )) && [[ -n ${@[(r)(/|)repos/*/*/pulls/<->/reviews]} ]]; then
+        local endpoint=${${${@[(r)(/|)repos/*/*/pulls/<->/reviews]}#/}#repos/}
+        command gh "$@" || return
+        _gh_close_review_worktree "https://github.com/${${endpoint%/reviews}/\/pulls\///pull/}"
+        return
     else
         command gh "$@"
         return
