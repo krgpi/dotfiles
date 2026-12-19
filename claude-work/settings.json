@@ -249,7 +249,7 @@
     "slack@claude-plugins-official": false,
     "feature-dev@claude-plugins-official": true,
     "security-guidance@claude-plugins-official": true,
-    "notion@claude-plugins-official": false
+    "notion@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "karaage-dotfiles": {
@@ -260,6 +260,7 @@
     }
   },
   "language": "Japanese",
+  "outputStyle": "Concise",
   "sandbox": {
     "filesystem": {
       "allowWrite": [

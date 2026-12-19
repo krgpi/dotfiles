@@ -277,7 +277,8 @@
     "swift-lsp@claude-plugins-official": true,
     "stripe@claude-plugins-official": false,
     "rust-analyzer-lsp@claude-plugins-official": false,
-    "bento-slides@bento": false
+    "bento-slides@bento": false,
+    "merman@merman": true
   },
   "extraKnownMarketplaces": {
     "bento": {
@@ -291,9 +292,16 @@
         "source": "directory",
         "path": "~/Developer/dotfiles/claude-marketplace"
       }
+    },
+    "merman": {
+      "source": {
+        "source": "github",
+        "repo": "iamrohithrnair/merman"
+      }
     }
   },
   "language": "Japanese",
+  "outputStyle": "Concise",
   "sandbox": {
     "network": {
       "allowUnixSockets": [
