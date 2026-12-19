@@ -12,6 +12,17 @@
   },
   "model": "opus[1m]",
   "hooks": {
+    "ConfigChange": [
+      {
+        "matcher": "user_settings",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $HOME/Developer/dotfiles/claude-work/sync-plugin-configs.sh"
+          }
+        ]
+      }
+    ],
     "SessionStart": [
       {
         "hooks": [

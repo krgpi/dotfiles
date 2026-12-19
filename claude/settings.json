@@ -56,6 +56,17 @@
     "find-skills": "off"
   },
   "hooks": {
+    "ConfigChange": [
+      {
+        "matcher": "user_settings",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $HOME/Developer/dotfiles/claude-work/sync-plugin-configs.sh"
+          }
+        ]
+      }
+    ],
     "SessionEnd": [
       {
         "hooks": [
@@ -327,6 +338,23 @@
     }
   },
   "awaySummaryEnabled": false,
+  "pluginConfigs": {
+    "merman@merman": {
+      "options": {
+        "theme": "catppuccin-mocha",
+        "tableStyle": "box",
+        "taskStyle": "progress",
+        "headingStyle": "banner",
+        "copyButtonStyle": "hover",
+        "promptStyle": "wide",
+        "clock": "24h",
+        "toolStyle": "chat",
+        "toolOutput": "quiet",
+        "diffStyle": "card",
+        "pieStyle": "round"
+      }
+    }
+  },
   "tui": "fullscreen",
   "theme": "custom:orca",
   "editorMode": "vim",
