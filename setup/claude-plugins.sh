@@ -12,8 +12,15 @@ fi
 
 if claude plugin marketplace list | grep -q "karaage-dotfiles"; then
     echo "Claude Code marketplace karaage-dotfiles is already added"
-    exit 0
+else
+    echo "Adding Claude Code marketplace"
+    claude plugin marketplace add "$DOTFILES_DIR/claude-marketplace"
 fi
 
-echo "Adding Claude Code marketplace"
-claude plugin marketplace add "$DOTFILES_DIR/claude-marketplace"
+# マーケットプレイスは settings.json の extraKnownMarketplaces で ref を固定しているため、--marketplace で追加し直さない
+if claude plugin list | grep -q "merman@merman"; then
+    echo "Claude Code plugin merman is already installed"
+else
+    echo "Installing Claude Code plugin merman"
+    claude plugin install merman@merman
+fi
