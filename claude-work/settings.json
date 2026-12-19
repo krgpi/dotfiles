@@ -267,8 +267,8 @@
       }
     }
   },
-  "language": "Japanese",
   "outputStyle": "Concise",
+  "language": "Japanese",
   "sandbox": {
     "filesystem": {
       "allowWrite": [
@@ -289,6 +289,23 @@
     ]
   },
   "awaySummaryEnabled": false,
+  "pluginConfigs": {
+    "merman@merman": {
+      "options": {
+        "theme": "catppuccin-mocha",
+        "tableStyle": "box",
+        "taskStyle": "progress",
+        "headingStyle": "banner",
+        "copyButtonStyle": "hover",
+        "promptStyle": "wide",
+        "clock": "24h",
+        "toolStyle": "chat",
+        "toolOutput": "quiet",
+        "diffStyle": "card",
+        "pieStyle": "round"
+      }
+    }
+  },
   "theme": "custom:orca",
   "editorMode": "vim",
   "remoteControlAtStartup": true
