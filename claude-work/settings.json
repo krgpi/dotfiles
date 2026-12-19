@@ -249,13 +249,21 @@
     "slack@claude-plugins-official": false,
     "feature-dev@claude-plugins-official": true,
     "security-guidance@claude-plugins-official": true,
-    "notion@claude-plugins-official": true
+    "notion@claude-plugins-official": true,
+    "merman@merman": true
   },
   "extraKnownMarketplaces": {
     "karaage-dotfiles": {
       "source": {
         "source": "directory",
         "path": "~/Developer/dotfiles/claude-marketplace"
+      }
+    },
+    "merman": {
+      "source": {
+        "source": "github",
+        "repo": "iamrohithrnair/merman",
+        "ref": "5b84fd7ed3835fcbbadc10ec2c217e20af1860d7"
       }
     }
   },
