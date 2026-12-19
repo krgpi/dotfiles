@@ -5,5 +5,4 @@ _.file = "~/Developer/dotfiles/.env"
 [tools]
 "aqua:aws/session-manager-plugin" = "latest"
 node = "latest"
-"npm:@esaio/esa-cli" = { version = "latest", allow_low_downloads = true }
 uv = "latest"
