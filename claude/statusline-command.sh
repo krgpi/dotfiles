@@ -40,10 +40,17 @@ case "$vim_mode" in
 esac
 
 if [ -n "$model" ]; then
-    if [ "$CLAUDE_CONFIG_DIR" = "$HOME/.claude-work" ]; then
-        model_str="\033[48;2;150;115;57m\033[97;1m WORK \033[0m \033[36m${model}\033[0m"
+    if [ -n "$CLAUDE_CONFIG_DIR" ]; then
+        account_file="$CLAUDE_CONFIG_DIR/.claude.json"
     else
-        model_str="\033[48;2;80;80;80m\033[97;1m DEFAULT \033[0m \033[36m${model}\033[0m"
+        account_file="$HOME/.claude.json"
+    fi
+    domain=$(jq -r '.oauthAccount.emailAddress // empty' "$account_file" 2>/dev/null)
+    domain=${domain#*@}
+    if [ "$CLAUDE_CONFIG_DIR" = "$HOME/.claude-work" ]; then
+        model_str="\033[48;2;150;115;57m\033[97;1m ${domain:-WORK} \033[0m \033[36m${model}\033[0m"
+    else
+        model_str="\033[48;2;80;80;80m\033[97;1m ${domain:-DEFAULT} \033[0m \033[36m${model}\033[0m"
     fi
     [ -n "$out" ] && out="${out} ${model_str}" || out="${model_str}"
 fi
