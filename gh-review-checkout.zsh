@@ -6,6 +6,7 @@ export PATH="/opt/homebrew/bin:/Applications/Orca.app/Contents/Resources/bin:/us
 STATE_DIR="$HOME/.cache/gh-review-checkout"
 SEEN="$STATE_DIR/seen"
 LOG="$STATE_DIR/log"
+IGNORE="$HOME/Developer/dotfiles/local/gh-review-checkout-ignore"
 
 mkdir -p "$STATE_DIR"
 touch "$SEEN"
@@ -25,6 +26,10 @@ for line in "${(@f)prs}"; do
     repo=${line%% *}
     url=${line#* }
     grep -qFx "$url" "$SEEN" && continue
+    if [[ -f "$IGNORE" ]] && grep -qFx -e "$repo" -e "${repo#*/}" "$IGNORE"; then
+        echo "skip (ignored): $url"
+        continue
+    fi
     dir="$HOME/Developer/${repo#*/}"
     if [[ ! -d "$dir/.git" ]]; then
         echo "skip (no clone): $url"
