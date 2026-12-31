@@ -19,6 +19,16 @@ echo "=== $(date '+%Y-%m-%d %H:%M:%S') ==="
 
 source "$HOME/Developer/dotfiles/zsh/gh.zsh"
 
+safe_for_agent() {
+    local main head files
+    main=$(git rev-parse --path-format=absolute --git-common-dir) || return 1
+    [[ "$PWD" != "${main:h}" ]] || return 1
+    head=$(command gh pr view "$1" --json headRefOid -q .headRefOid) || return 1
+    [[ "$(git rev-parse HEAD)" == "$head" ]] || return 1
+    files=$(command gh pr diff "$1" --name-only) || return 1
+    ! grep -qiE '(^|/)(\.claude/|\.mcp\.json$|CLAUDE(\.local)?\.md$|AGENTS\.md$)' <<< "$files"
+}
+
 prs=$(command gh search prs --review-requested=@me --state=open --json url,repository --jq '.[] | "\(.repository.nameWithOwner) \(.url)"') || exit 1
 
 for line in "${(@f)prs}"; do
@@ -39,7 +49,7 @@ for line in "${(@f)prs}"; do
         echo "skip (owner mismatch): $url"
         continue
     fi
-    if (builtin cd "$dir" && gh co "$url" < /dev/null && { jq -n --arg cwd "$PWD" '{cwd: $cwd}' | bash "$HOME/Developer/dotfiles/claude-work/worktree-pr-name.sh" || echo "rename failed: $url"; } && { orca agent launch --agent claude --worktree "path:$PWD" --prompt "/explain" >/dev/null || echo "explain failed: $url"; }); then
+    if (builtin cd "$dir" && gh co "$url" < /dev/null && { jq -n --arg cwd "$PWD" '{cwd: $cwd}' | bash "$HOME/Developer/dotfiles/claude-work/worktree-pr-name.sh" || echo "rename failed: $url"; } && { if safe_for_agent "$url"; then orca agent launch --agent claude --worktree "path:$PWD" --prompt "/explain" >/dev/null || echo "explain failed: $url"; else echo "explain skipped (unsafe): $url"; fi; }); then
         echo "$url" >> "$SEEN"
     else
         echo "failed: $url"
